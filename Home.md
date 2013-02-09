@@ -1,1 +1,1 @@
-Welcome to the mowedline wiki!
+Documentation can be found at Mowedline's home page: http://retroj.net/mowedline/
