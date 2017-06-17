@@ -5,7 +5,7 @@ General Integration
 Mowedline's primary interface for updating the window contents is over the
 DBus session bus.  The mowedline-client program is nothing more than a
 small DBus client that provides a nice [command-line
-syntax](/mowedline/command-line) for communicating with the mowedline
+syntax](https://github.com/retroj/mowedline/wiki/command-line) for communicating with the mowedline
 server.  You can in fact use any general DBus client to update mowedline
 and different ones may be better suited than others for integration with
 particular software.
