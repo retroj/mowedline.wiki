@@ -20,6 +20,7 @@ The source code can be obtained from
 report any issues or feature requests you might have in the
 [issue tracker](https://github.com/retroj/mowedline/issues).
 
+
 Installing Mowedline
 --------------------
 
@@ -28,15 +29,17 @@ The `-s` switch tells chicken-install to use sudo to get root
 privileges.
 
 For more detailed instructions and instructions to build from source
-see the [installation](/mowedline/installation) page.
+see the [installation](https://github.com/retroj/mowedline/wiki/Installation)
+page.
+
 
 Project Status
 --------------
 
 __June 19, 2016:__ Version 2.0.0 --- mowedline now uses keywords
 instead of symbols to specify properties for widgets.  See
-[configuration](/mowedline/configuration) to find out how to update
-your config.
+[configuration](https://github.com/retroj/mowedline/wiki/Configuration)
+to find out how to update your config.
 
 __June 12 2016:__ Version 1.0.0 --- Add support for transparent window
 background.  Add active-window-title widget, to show the title of the
