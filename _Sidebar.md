@@ -1,1 +1,1 @@
-[Home](/)
+[Home](/retroj/mowedline/wiki/)
