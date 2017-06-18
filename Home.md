@@ -1,5 +1,3 @@
-Mowedline
-=========
 
 Mowedline is a status bar program for X, written in [Chicken
 Scheme](http://www.call-cc.org/) with XLib, Xft, and DBus.  It was
