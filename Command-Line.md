@@ -1,7 +1,4 @@
 
-Command Line
-============
-
 These instructions cover Mowedline 0.2pre1.
 
 Mowedline consists of two programs, called `mowedline` and
