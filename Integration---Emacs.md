@@ -1,7 +1,4 @@
 
-Integration - Emacs
-===================
-
 The Emacs Lisp library mowedline.el, available in the mowedline source repository and in MELPA, provides utilities to allow Emacs to write to mowedline.
 
 * `(mowedline-update widget value)`
