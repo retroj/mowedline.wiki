@@ -2,6 +2,11 @@
 Screenshots
 ===========
 
+3.1.1
+-----
+
+![mowedline 3.1.1 screenshot from ryuslash](https://github.com/retroj/mowedline-manual-assets/blob/master/20170606-mowedline-3.1.1--ryuslash.png)
+
 0.2.7
 -----
 
