@@ -1,7 +1,4 @@
 
-General Integration
-===================
-
 Mowedline's primary interface for updating the window contents is over the
 DBus session bus.  The mowedline-client program is nothing more than a
 small DBus client that provides a nice [command-line
