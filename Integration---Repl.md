@@ -1,7 +1,4 @@
 
-Repl
-====
-
 Mowedline itself does not provide a repl, and we're not too interested in
 re-inventing the wheel on that score either because as a scheme program,
 mowedline can be loaded into other CHICKEN Scheme programs that provide
