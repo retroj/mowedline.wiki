@@ -10,7 +10,7 @@ Screenshots
 0.2.7
 -----
 
-![mowedline 0.2.7 screenshot from retroj](http://retroj.net/screenshots/20150531-mowedline-font-markup.png)
+![mowedline 0.2.7 screenshot from retroj](https://raw.githubusercontent.com/retroj/mowedline-manual-assets/master/20150531--mowedline-0.2.7-retroj--font-markup.png)
 
     This one shows some color and font usage in markup, and below, the
     format procedure used for the clock.
@@ -18,7 +18,7 @@ Screenshots
 0.2pre
 ------
 
-![mowedline 0.2pre screenshot from retroj](http://retroj.net/screenshots/20110829-mowedline.png)
+![mowedline 0.2pre screenshot from retroj](https://raw.githubusercontent.com/retroj/mowedline-manual-assets/master/20110829--mowedline-0.2pre-retroj.png)
 
     I took this screenshot minutes after adding support for Xft, color,
     and baseline alignment.  To demo the new features, I rendered the
@@ -32,7 +32,7 @@ Screenshots
 0.1
 ---
 
-![mowedline 0.1 screenshot from retroj](http://retroj.net/screenshots/20110409-mowedline.png)
+![mowedline 0.1 screenshot from retroj](https://raw.githubusercontent.com/retroj/mowedline-manual-assets/master/20110409--mowedline-0.1-retroj.png)
 
     This shot shows mowedline 0.1 displaying my xmonad status and a clock.
     Mowedline 0.1 was still pure xlib with xlfd fonts.  It did not yet
