@@ -1,5 +1,3 @@
-Troubleshooting
-===============
 
 If you are having trouble with Mowedline and the solution isn't
 described here, please feel free to either
