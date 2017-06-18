@@ -1,7 +1,4 @@
 
-Configuration
-=============
-
 This document pertains to mowedline 2.0.0.
 
 Mowedline is configured by creating either a `~/.mowedline` or
