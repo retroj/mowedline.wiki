@@ -1,7 +1,4 @@
 
-Mowedline Installation
-======================
-
 Prerequisites
 -------------
 
