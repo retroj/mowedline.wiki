@@ -2,6 +2,8 @@
 3.1.1
 -----
 
+This screenshot from ryuslash shows a transparent mowedline window along the bottom, with margins to offset from the screen edge and other windows.
+
 ![mowedline 3.1.1 screenshot from ryuslash](https://raw.githubusercontent.com/retroj/mowedline-manual-assets/master/20170617--mowedline-3.1.1-ryuslash.png)
 
 0.2.7
