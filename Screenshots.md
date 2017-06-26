@@ -2,7 +2,7 @@
 3.1.1
 -----
 
-![mowedline 3.1.1 screenshot from ryuslash](https://raw.githubusercontent.com/retroj/mowedline-manual-assets/master/20170606--mowedline-3.1.1-ryuslash.png)
+![mowedline 3.1.1 screenshot from ryuslash](https://raw.githubusercontent.com/retroj/mowedline-manual-assets/master/20170617--mowedline-3.1.1-ryuslash.png)
 
 0.2.7
 -----
