@@ -2,7 +2,7 @@
 3.1.1
 -----
 
-This screenshot from ryuslash shows a transparent mowedline window along the bottom, with margins to offset from the screen edge and other windows.
+This screenshot from ryuslash shows a transparent mowedline window along the bottom, with margins to offset from the screen edge and other windows. The audio volume widget is done with trayer.
 
 ![mowedline 3.1.1 screenshot from ryuslash](https://raw.githubusercontent.com/retroj/mowedline-manual-assets/master/20170617--mowedline-3.1.1-ryuslash.png)
 
