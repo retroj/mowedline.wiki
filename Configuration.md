@@ -190,8 +190,13 @@ accordingly.
 
 The map widget is updated with data in pairs `k v` and stores them in a hashmap. The contents of this hashmap are formatted as text and displayed according to the `format-pair` function and `separator`.
 
- * format-pair: A function of two arguments (key and value) that returns a string for display. The default procedure converts both key and value to strings and joins them on `=`.
- * separator: String separator, defaults to `,`. Entries in the map are joined on this string for display.
+ * format-pair
+
+    A function of two arguments (key and value) that returns a string for display. The default procedure converts both key and value to strings and joins them on `=`.
+
+ * separator
+
+    String separator, defaults to `,`. Entries in the map are joined on this string for display.
 
 
 ### widget:active-window-icon
@@ -208,7 +213,9 @@ Displays the title of the active window.
 
 A boring widget for creating space.
 
- * width: width of the spacer in pixels.
+ * width
+
+    width of the spacer in pixels.
 
 
 Window Properties
