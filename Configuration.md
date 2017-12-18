@@ -81,7 +81,11 @@ configuration.
 
  * name
 
-    Every widget must have a unique name.
+    Any widget which may be updated from the outside (such as from mowedline-client or over DBus) must have a unique name.
+
+ * init
+
+    Optional user-supplied initialization procedure for the widget. When given, it should be a function of one argument (the widget).
 
 
 ### widget:text
