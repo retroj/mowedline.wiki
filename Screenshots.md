@@ -1,7 +1,7 @@
 3.3.0
 -----
 
-Some of the widgets that can be seen in this screenshot are active-window-icon, Network Manager connection status (the globe), and battery level.
+Some of the widgets that can be seen in this screenshot are active-window-icon, active-window-title, Network Manager connection status (the globe), and battery level.
 
 ![mowedline 3.1.1 screenshot from ryuslash](https://raw.githubusercontent.com/retroj/mowedline-manual-assets/master/20171216--mowedline-3.3.0-retroj--active-window-icon.png)
 
