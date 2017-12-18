@@ -6,7 +6,7 @@ Use [XMonad.Hooks.EwmhDesktops](https://hackage.haskell.org/package/xmonad-contr
 
 ## Connect logHook to Mowedline
 
-Put this in `~/.xmonad/lib/XMonad/Util/Mowedline.hs`:
+Create `~/.xmonad/lib/XMonad/Util/Mowedline.hs`:
 
 ```
 {-# LANGUAGE OverloadedStrings #-}
