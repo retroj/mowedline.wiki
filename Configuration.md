@@ -1,6 +1,4 @@
 
-This document pertains to mowedline 2.0.0.
-
 Mowedline is configured by creating either a `~/.mowedline` or
 `$XDG_CONFIG_HOME/mowedline/init.scm` file, or passing a file along
 with the `-config` command.  If `XDG_CONFIG_HOME` is not specified in
