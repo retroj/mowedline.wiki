@@ -44,6 +44,13 @@ interface to controlling a running mowedline server.
 
     Update the given widget with the given value.
 
+ * -log [+-]SYM1,[+-]SYM2,...
+
+    Enable or disable logging. `+` to enable, `-` to disable. Available logging symbols are:
+
+     * expose
+     * update
+
 
 Server Options
 --------------
@@ -106,6 +113,10 @@ automatically created.
  * -clock
 
     Make a clock widget.
+
+ * -active-window-title
+
+    Make an active-window-title widget.
 
  * -window
 
