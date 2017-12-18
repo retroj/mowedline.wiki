@@ -12,18 +12,18 @@ comes with DBus:
 
     $ mowedline -q &
     $ dbus-send --session --type=method_call \
-        --dest=mowedline.server / mowedline.interface.update \
+        --dest=net.retroj.mowedline /net/retroj/mowedline net.retroj.mowedline.update \
         string:default \
         string:"hello, world!"
     $ dbus-send --session --type=method_call \
-        --dest=mowedline.server / mowedline.interface.quit
+        --dest=net.retroj.mowedline /net/retroj/mowedline net.retroj.mowedline.quit
 
 Communicating with mowedline is done via DBus method-calls on the session
 bus.  The other information that you have to provide is as follows:
 
- - **service:** mowedline.server
- - **interface:** mowedline.interface
- - **path:** /
+ - **service:** net.retroj.mowedline
+ - **interface:** net.retroj.mowedline
+ - **path:** /net/retroj/mowedline
 
 The `update` method is the main method in the DBus interface for
 interacting with mowedline.  It takes two arguments: a widget name and
