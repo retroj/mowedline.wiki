@@ -1,3 +1,9 @@
+3.3.0
+-----
+
+This one shows the active-window-icon widget in action.
+
+![mowedline 3.1.1 screenshot from ryuslash](https://raw.githubusercontent.com/retroj/mowedline-manual-assets/master/20171216--mowedline-3.3.0-retroj--active-window-icon.png)
 
 3.1.1
 -----
