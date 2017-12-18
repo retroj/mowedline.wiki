@@ -192,7 +192,7 @@ accordingly.
 
 ### widget:map
 
-The map widget is updated with data in pairs `k v` and stores them in a hashmap. The contents of this hashmap are formatted as text and displayed according to the `format-pair` function and `separator`.
+The map widget is updated with data in pairs `k v` and stores them in a hashmap. The contents of this hashmap are formatted as text and displayed according to the `format-pair` function and `separator`. The map widget might be used, for example, to receive and display information about email accounts and the number of new messages that they have.
 
  * format-pair
 
