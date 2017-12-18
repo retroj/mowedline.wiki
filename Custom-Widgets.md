@@ -5,10 +5,10 @@ Since Mowedline's configuration is a scheme program, it provides great flexibili
 Here is a text widget that receives information about Network Manager connections over DBus, and displays icons with FontAwesome to represent the connection state.
 
 ```
-;; Network Manager
-;;
 (use (prefix dbus dbus:))
 
+;; Network Manager
+;;
 (define (network-manager-state->symbol state)
   (or (alist-ref
        state
