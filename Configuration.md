@@ -52,6 +52,18 @@ with `keyword:`. According to the
 [CHICKEN documentation](http://wiki.call-cc.org/man/4/Non-standard%20read%20syntax#keyword)
 the `#:keyword` style is always accepted.
 
+### Widget Types
+
+The widget types that come with Mowedline are listed here. Details about how to configure them can be found below.
+
+ * widget:active-window-icon
+ * widget:active-window-title
+ * widget:clock
+ * widget:flags
+ * widget:map
+ * widget:spacer
+ * widget:text
+
 ### Common properties
 
 These options can be used on any type of widget that appears in your
