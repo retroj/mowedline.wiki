@@ -64,7 +64,7 @@ This is a non-polling widget that shows when the machine is plugged in.
              (dbus:register-signal-handler
               context 'PropertiesChanged
               (match-lambda*
-               ((iface #(("OnBattery" . status)) _)
+               (("org.freedesktop.UPower" #(("OnBattery" . status)) _)
                 (do-update status))
                (_ #t)))
              (apply do-update (dbus:call context "Get"
