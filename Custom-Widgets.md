@@ -52,7 +52,6 @@ This is a non-polling widget that shows when the machine is plugged in.
 (define (widget:charging)
   (widget:text
    font: "FontAwesome-10"
-   color: '(0.6 0.6 0.0)
    init: (lambda (widget)
            (let ((context (dbus:make-context
                            bus: dbus:system-bus
