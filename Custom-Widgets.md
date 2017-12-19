@@ -43,6 +43,35 @@ Here is a widget that reads the battery information the `/sys/` filesystem and s
            (widget-update-at-interval widget 300 source:sys))))
 ```
 
+## Battery Charging
+
+This is a non-polling widget that shows when the machine is plugged in.
+
+```
+(dbus:auto-unbox-variants #t)
+(define (widget:charging)
+  (widget:text
+   font: "FontAwesome-10"
+   color: '(0.6 0.6 0.0)
+   init: (lambda (widget)
+           (let ((context (dbus:make-context
+                           bus: dbus:system-bus
+                           service: 'org.freedesktop.UPower
+                           interface: 'org.freedesktop.DBus.Properties
+                           path: '/org/freedesktop/UPower)))
+             (define (do-update status)
+               (update widget (if status "" "")))
+             (dbus:register-signal-handler
+              context 'PropertiesChanged
+              (match-lambda*
+               ((iface #(("OnBattery" . status)) _)
+                (do-update status))
+               (_ #t)))
+             (apply do-update (dbus:call context "Get"
+                                         "org.freedesktop.UPower"
+                                         "OnBattery"))))))
+```
+
 ## Network Manager
 
 Here is a text widget that receives information about Network Manager connections over DBus, and displays icons with FontAwesome to represent the connection state.
