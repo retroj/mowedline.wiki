@@ -71,6 +71,27 @@ This is a non-polling widget that shows when the machine is plugged in.
                                          "OnBattery"))))))
 ```
 
+## Clipboard / Selection
+### GPaste
+
+This is the beginning of a widget that receives updates from the GPaste clipboard manager.
+
+```
+(define (widget:gpaste)
+  (widget:text
+   init: (lambda (widget)
+           (let ((ctx (dbus:make-context service: 'org.gnome.GPaste
+                                         interface: 'org.gnome.GPaste1
+                                         path: "/org/gnome/GPaste")))
+             (dbus:register-signal-handler
+              ctx "Update"
+              (lambda (type replace id)
+                (update widget "Text copied!")
+                (thread-start! (make-thread (lambda ()
+                                              (thread-sleep! 3)
+                                              (update widget ""))))))))))
+```
+
 ## Network Manager
 
 Here is a text widget that receives information about Network Manager connections over DBus, and displays icons with FontAwesome to represent the connection state.
