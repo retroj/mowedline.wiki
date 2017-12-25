@@ -94,13 +94,20 @@ This is the beginning of a widget that receives updates from the GPaste clipboar
 
 ### Pure Xlib Selection Tracking
 
-Here is an example of how to do selection tracking without need for a clipboard manager.  In this example, we define a text widget that will be filled with the first two characters from the WM_CLASS of the window that owns the selection of your choice, along with some FontAwesome decoration.  We use two of them to show the owners of both the PRIMARY and CLIPBOARD selections.  It requires the chicken egg `xfixes` and version 1.1.0 or higher of `xlib-utils`.  I have put some effort into making the formatting easy to customize.  It is kind of a complex widget, so we are considering how we might better support this use case in upstream Mowedline.
+Here is an example of how to do selection tracking without need for a clipboard manager.  In this example, we define a text widget that will be filled with the first two characters from the WM_CLASS of the window that owns the selection of your choice, along with some FontAwesome decoration.  Two may be used to show both the PRIMARY and CLIPBOARD selection owners.  It requires the chicken egg `xfixes` and version 1.1.0 or higher of `xlib-utils`.  I have put some effort into making the formatting easy to customize.  It is kind of a complex widget, so we are considering how we might better support this use case in upstream Mowedline.
+
+Import requirements:
+
+```
+(use (only data-structures o)
+     matchable
+     xfixes
+     (prefix xlib-utils xu:))
+```
 
 ```
 ;; selection tracker
 ;;
-
-(use xfixes)
 (define (widget:selection-tracker selection . args)
   (apply
    widget:text
