@@ -105,6 +105,8 @@ Import requirements:
      (prefix xlib-utils xu:))
 ```
 
+Define a text widget that will receive Xfixes selection-notify events, and store the window id of the selection owner.
+
 ```
 ;; selection tracker
 ;;
@@ -132,7 +134,11 @@ Import requirements:
                              XFIXESSELECTIONCLIENTCLOSENOTIFYMASK))
                (update widget (xgetselectionowner display selection-atom)))))
    args))
+```
 
+Define a formatter that will query the WM_CLASS of the selection owner's top level window.
+
+```
 (define (selection-tracker-format owner)
   (if (string? owner) ;; handle initialization with empty string
       owner
