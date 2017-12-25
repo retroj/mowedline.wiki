@@ -92,6 +92,80 @@ This is the beginning of a widget that receives updates from the GPaste clipboar
                                               (update widget ""))))))))))
 ```
 
+### Pure Xlib Selection Tracking
+
+Here is an example of how to do selection tracking without need for a clipboard manager.  In this example, we define a text widget that will be filled with the first two characters from the WM_CLASS of the window that owns the selection of your choice, along with some FontAwesome decoration.  We use two of them to show the owners of both the PRIMARY and CLIPBOARD selections.  It requires the chicken egg `xfixes` and version 1.1.0 or higher of `xlib-utils`.  I have put some effort into making the formatting easy to customize.  It is kind of a complex widget, so we are considering how we might better support this use case in upstream Mowedline.
+
+```
+;; selection tracker
+;;
+
+(use xfixes)
+(define (widget:selection-tracker selection . args)
+  (apply
+   widget:text
+   init: (lambda (widget)
+           (xu:with-xcontext (slot-value (slot-value widget %window:) %xcontext:)
+                             (display window xcontext)
+             (let* ((event-base (first (xfixes-query-extension display)))
+                    (event-type (+ event-base XFIXESSELECTIONNOTIFY))
+                    (selection-atom (xinternatom display selection 0)))
+               (define (update-selection-owner xcontext event)
+                 (let ((owner (xfixesselectionnotifyevent-owner event)))
+                   (update widget owner)))
+               (xu:add-event-handler! xcontext event-type 0
+                                      update-selection-owner
+                                      (lambda (event) ;; guard
+                                        (= (xfixesselectionnotifyevent-selection event)
+                                           selection-atom)))
+               (xfixes-select-selection-input
+                display window selection-atom
+                (bitwise-ior XFIXESSETSELECTIONOWNERNOTIFYMASK
+                             XFIXESSELECTIONWINDOWDESTROYNOTIFYMASK
+                             XFIXESSELECTIONCLIENTCLOSENOTIFYMASK))
+               (update widget (xgetselectionowner display selection-atom)))))
+   args))
+
+(define (selection-tracker-format owner)
+  (if (string? owner) ;; handle initialization with empty string
+      owner
+      (xu:with-xcontext (current-xcontext) (display)
+        (let* ((owner-top (xu:window-find-top-level* display owner))
+               (name/class (xu:window-get-class* display owner-top)))
+          (match name/class
+            (#f "unknown")
+            ((#f #f) "unknown")
+            ((name #f) name)
+            ((name class) class))))))
+```
+
+Use it in your widget list like this:
+
+```
+   (widget:selection-tracker
+    "PRIMARY"
+    format: (o (lambda (str)
+                 `(color (0.4 0.4 0.4) " ("
+                         (color (0.9 0.6 0.2) (font "FontAwesome-10" ""))
+                         (color (0.45 0.45 0.45) ,str)))
+               (lambda (str) (string-take str (min (string-length str) 2)))
+               selection-tracker-format))
+   (widget:selection-tracker
+    "CLIPBOARD"
+    format: (o (lambda (str)
+                 `(color (0.4 0.4 0.4) ","
+                         (color (0.9 0.2 0.9) (font "FontAwesome-10" ""))
+                         (color (0.45 0.45 0.45) ,str) ")"))
+               (lambda (str) (string-take str (min (string-length str) 2)))
+               selection-tracker-format))
+```
+
+Note, the `o` combinator comes from data-structures. To import it:
+
+```
+(use (only data-structures o))
+```
+
 ## Network Manager
 
 Here is a text widget that receives information about Network Manager connections over DBus, and displays icons with FontAwesome to represent the connection state.
