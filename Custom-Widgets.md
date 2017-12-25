@@ -167,12 +167,6 @@ Use it in your widget list like this:
                selection-tracker-format))
 ```
 
-Note, the `o` combinator comes from data-structures. To import it:
-
-```
-(use (only data-structures o))
-```
-
 ## Network Manager
 
 Here is a text widget that receives information about Network Manager connections over DBus, and displays icons with FontAwesome to represent the connection state.
