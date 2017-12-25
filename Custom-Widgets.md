@@ -152,7 +152,7 @@ Define a formatter that will query the WM_CLASS of the selection owner's top lev
             ((name class) class))))))
 ```
 
-Use it in your widget list like this:
+Use it in your widget list like this, with more formatters to colorize it and add decorations.
 
 ```
    (widget:selection-tracker
