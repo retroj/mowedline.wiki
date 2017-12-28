@@ -94,7 +94,7 @@ This is the beginning of a widget that receives updates from the GPaste clipboar
 
 ### Pure Xlib Selection Tracking
 
-Here is an example of how to do selection tracking without need for a clipboard manager.  In this example, we define a text widget that will be filled with the first two characters from the WM_CLASS of the window that owns the selection of your choice, along with some FontAwesome decoration.  Two may be used to show both the PRIMARY and CLIPBOARD selection owners.  It requires the chicken egg `xfixes` and version 1.1.0 or higher of `xlib-utils`.  I have put some effort into making the formatting easy to customize.  It is kind of a complex widget, so we are considering how we might better support this use case in upstream Mowedline.
+Here is an example of how to do selection tracking without need for a clipboard manager.  In this example, we define a text widget that will be filled with the first two characters from the WM_CLASS (or title, if that property is not set) of the window that owns the selection of your choice, along with some FontAwesome decoration.  Two may be used to show both the PRIMARY and CLIPBOARD selection owners.  It requires the chicken egg `xfixes` and version 1.1.0 or higher of `xlib-utils`.  I have put some effort into making the formatting easy to customize.  It is kind of a complex widget, so we are considering how we might better support this use case in upstream Mowedline.
 
 Import requirements:
 
@@ -140,37 +140,41 @@ Define a formatter that will query the WM_CLASS of the selection owner's top lev
 
 ```
 (define (selection-tracker-format owner)
-  (if (string? owner) ;; handle initialization with empty string
-      owner
-      (xu:with-xcontext (current-xcontext) (display)
-        (let* ((owner-top (xu:window-find-top-level* display owner))
-               (name/class (xu:window-get-class* display owner-top)))
-          (match name/class
-            (#f "unknown")
-            ((#f #f) "unknown")
-            ((name #f) name)
-            ((name class) class))))))
+  (cond
+   ((string? owner) owner) ;; handle initialization with empty string
+   ((zero? owner) #f)
+   (else
+    (xu:with-xcontext (current-xcontext) (display)
+      (let* ((owner-top (xu:window-find-top-level* display owner))
+             (name/class (xu:window-get-class* display owner-top)))
+        (match name/class
+          (#f (or (xu:window-get-title* display owner-top) "unknown"))
+          ((#f #f) (or (xu:window-get-title* display owner-top) "unknown"))
+          ((name #f) name)
+          ((name class) class)))))))
 ```
 
 Use it in your widget list like this, with more formatters to colorize it and add decorations.
 
 ```
-   (widget:selection-tracker
-    "PRIMARY"
-    format: (o (lambda (str)
-                 `(color (0.4 0.4 0.4) " ("
-                         (color (0.9 0.6 0.2) (font "FontAwesome-10" ""))
-                         (color (0.45 0.45 0.45) ,str)))
-               (lambda (str) (string-take str (min (string-length str) 2)))
-               selection-tracker-format))
-   (widget:selection-tracker
-    "CLIPBOARD"
-    format: (o (lambda (str)
-                 `(color (0.4 0.4 0.4) ","
-                         (color (0.9 0.2 0.9) (font "FontAwesome-10" ""))
-                         (color (0.45 0.45 0.45) ,str) ")"))
-               (lambda (str) (string-take str (min (string-length str) 2)))
-               selection-tracker-format))
+(widget:selection-tracker
+ "PRIMARY"
+ format: (o (lambda (str)
+              `(color (0.4 0.4 0.4) " ("
+                      (color (0.9 0.6 0.2) (font "FontAwesome-10" ""))
+                      (color (0.45 0.45 0.45) ,str)))
+            (lambda (str) (string-take str (min (string-length str) 2)))
+            (lambda (str) (or str "-"))
+            selection-tracker-format))
+(widget:selection-tracker
+ "CLIPBOARD"
+ format: (o (lambda (str)
+              `(color (0.4 0.4 0.4) ","
+                      (color (0.9 0.2 0.9) (font "FontAwesome-10" ""))
+                      (color (0.45 0.45 0.45) ,str) ")"))
+            (lambda (str) (string-take str (min (string-length str) 2)))
+            (lambda (str) (or str "-"))
+            selection-tracker-format))
 ```
 
 ## Network Manager
