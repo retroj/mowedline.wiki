@@ -10,6 +10,7 @@ To monitor the volume level with ALSA, we spawn `alsactl monitor` and watch its 
 ;; volume
 ;;
 
+(use utf8)
 (define (alsa-volume-get-volume)
   (let loop ((lines (with-input-from-pipe
                      "amixer sget Master,0"
