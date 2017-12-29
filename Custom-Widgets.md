@@ -36,14 +36,14 @@ To monitor the volume level with ALSA, we spawn `alsactl monitor` and watch its 
   (match-lambda
    (#f "")
    ((? string? text) text)
+   ((level #f) '(color (1 0 0 1) "MUTE"))
    ((level #t)
     (let* ((indicator "▁▂▄▆█")
            (indicator-length (string-length indicator))
            (n (inexact->exact (floor (* (min 100 level) 0.01 indicator-length)))))
-      `(font "DejaVu Sans Mono-10:bold"
-             ,(string-pad-right (substring indicator 0 n) indicator-length))))
-   ((level #f)
-    '(color (1 0 0 1) "MUTE"))))
+      `(font "DejaVu Sans Mono-8:bold"
+             (color (0.5 0.5 1 1)
+                    ,(string-pad-right (substring indicator 0 n) indicator-length)))))))
 
 (define (widget:alsa-volume)
   (widget:text
