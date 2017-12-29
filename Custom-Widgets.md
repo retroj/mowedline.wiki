@@ -7,10 +7,15 @@ Since Mowedline's configuration is a scheme program, it provides great flexibili
 To monitor the volume level with ALSA, we spawn `alsactl monitor` and watch its output for events (like volume change or mute state change). On such events, we do a crude parse of `amixer sget Master,0` to retrieve the volume level and mute state. Then we use a formatter to make a simple volume indicator.
 
 ```
+(use matchable
+     regex
+     utf8)
+```
+
+```
 ;; volume
 ;;
 
-(use utf8)
 (define (alsa-volume-get-volume)
   (let loop ((lines (with-input-from-pipe
                      "amixer sget Master,0"
