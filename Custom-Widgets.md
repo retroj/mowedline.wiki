@@ -1,5 +1,62 @@
 Since Mowedline's configuration is a scheme program, it provides great flexibility in customization of existing widget types and defining new types of widgets entirely. In this section of the manual, we provide examples of custom widgets that may be defined in your .mowedline.
 
+## Audio
+
+### ALSA Volume Level Indicator
+
+To monitor the volume level with ALSA, we spawn `alsactl monitor` and watch its output for events (like volume change or mute state change). On such events, we do a crude parse of `amixer sget Master,0` to retrieve the volume level and mute state. Then we use a formatter to make a simple volume indicator.
+
+```
+;; volume
+;;
+
+(define (alsa-volume-get-volume)
+  (let loop ((lines (with-input-from-pipe
+                     "amixer sget Master,0"
+                     read-lines)))
+    (if (null? lines)
+        #f
+        (let ((m (string-match
+                  '(: (* any) "[" ($ (+ num)) "%] ["
+                      ($ (+ alpha)) "]")
+                  (first lines))))
+          (if m
+              (list (string->number (second m))
+                    (if (equal? "off" (third m)) #f #t))
+              (loop (rest lines)))))))
+
+(define alsa-volume-format
+  (match-lambda
+   (#f "")
+   ((? string? text) text)
+   ((level #t)
+    (let* ((indicator "▁▂▄▆█")
+           (indicator-length (string-length indicator))
+           (n (inexact->exact (floor (* (min 100 level) 0.01 indicator-length)))))
+      `(font "DejaVu Sans Mono-10:bold"
+             ,(string-append (substring indicator 0 n)
+                             (make-string (- indicator-length n) #\space)))))
+   ((level #f)
+    '(color (1 0 0 1) "MUTE"))))
+
+(define (widget:alsa-volume)
+  (widget:text
+   format: alsa-volume-format
+   init: (lambda (widget)
+           (thread-start!
+            (lambda ()
+              (call-with-input-pipe
+               "stdbuf -oL alsactl monitor"
+               (lambda (port)
+                 (let ((fileno (port->fileno port)))
+                   (let loop ()
+                     (thread-wait-for-i/o! fileno input:)
+                     (read-line port)
+                     (update widget (alsa-volume-get-volume))
+                     (loop)))))))
+           (update widget (alsa-volume-get-volume)))))
+```
+
 ## Battery
 
 Here is a widget that reads the battery information the `/sys/` filesystem and shows FontAwesome icons to represent level and plugged-in status.  The exact file paths from which the widget reads the information will need to be customized for your system.  Status is updated on a 5 minute interval.
