@@ -236,7 +236,9 @@ Use it in your widget list like this, with more formatters to colorize it and ad
             selection-tracker-format))
 ```
 
-## Network Manager
+## Network
+
+### Network Manager
 
 Here is a text widget that receives information about Network Manager connections over DBus, and displays icons with FontAwesome to represent the connection state.
 
