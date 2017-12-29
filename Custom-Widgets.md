@@ -57,7 +57,8 @@ To monitor the volume level with ALSA, we spawn `alsactl monitor` and watch its 
            (update widget (alsa-volume-get-volume)))))
 ```
 
-## Battery
+## Power
+### Battery
 
 Here is a widget that reads the battery information the `/sys/` filesystem and shows FontAwesome icons to represent level and plugged-in status.  The exact file paths from which the widget reads the information will need to be customized for your system.  Status is updated on a 5 minute interval.
 
@@ -100,7 +101,7 @@ Here is a widget that reads the battery information the `/sys/` filesystem and s
            (widget-update-at-interval widget 300 source:sys))))
 ```
 
-## Battery Charging
+### Battery Charging
 
 This is a non-polling widget that shows when the machine is plugged in.
 
