@@ -9,7 +9,8 @@ To monitor the volume level with ALSA, we spawn `alsactl monitor` and watch its 
 ```
 (use matchable
      regex
-     utf8)
+     utf8
+     utf8-srfi-13)
 ```
 
 ```
@@ -40,8 +41,7 @@ To monitor the volume level with ALSA, we spawn `alsactl monitor` and watch its 
            (indicator-length (string-length indicator))
            (n (inexact->exact (floor (* (min 100 level) 0.01 indicator-length)))))
       `(font "DejaVu Sans Mono-10:bold"
-             ,(string-append (substring indicator 0 n)
-                             (make-string (- indicator-length n) #\space)))))
+             ,(string-pad-right (substring indicator 0 n) indicator-length))))
    ((level #f)
     '(color (1 0 0 1) "MUTE"))))
 
